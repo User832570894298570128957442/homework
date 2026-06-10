@@ -1,0 +1,270 @@
+/*
+   VARIABLES CSS
+*/
+:root {
+    --couleur-fond: #f4f4f4;
+    --couleur-texte: #222;
+    --couleur-carte: #ffffff;
+    --couleur-principale: #2c6fbb;
+    --couleur-bordure: #ddd;
+}
+
+/* couleurs quand le mode sombre est activé */
+body.sombre {
+    --couleur-fond: #1e1e1e;
+    --couleur-texte: #f0f0f0;
+    --couleur-carte: #2b2b2b;
+    --couleur-principale: #5a9be0;
+    --couleur-bordure: #444;
+}
+
+/*
+   STYLES GÉNÉRAUX
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+    margin-bottom: 15px;
+}
+
+a {
+    color: var(--couleur-principale);
+}
+
+section {
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/*
+   EN-TÊTE / NAVIGATION
+*/
+header {
+    background-color: var(--couleur-carte);
+    border-bottom: 1px solid var(--couleur-bordure);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--couleur-principale);
+}
+
+/* le menu est aligné horizontalement avec Flexbox */
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--couleur-texte);
+}
+
+.menu a:hover {
+    color: var(--couleur-principale);
+}
+
+/* bouton du menu burger : caché par défaut (desktop) */
+.burger {
+    display: none;
+    font-size: 1.5em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--couleur-texte);
+}
+
+.btn-theme {
+    cursor: pointer;
+    border: 1px solid var(--couleur-bordure);
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+/*
+   SECTION À PROPOS
+   */
+.about {
+    text-align: center;
+}
+
+/* avatar simple fait avec les initiales (pas besoin d'image) */
+.avatar {
+    width: 100px;
+    height: 100px;
+    background-color: var(--couleur-principale);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    font-weight: bold;
+    margin: 0 auto 20px auto;
+}
+
+.sous-titre {
+    color: var(--couleur-principale);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/*
+   SECTION PROJETS
+*/
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.btn-filtre {
+    padding: 8px 15px;
+    border: 1px solid var(--couleur-bordure);
+    background-color: var(--couleur-carte);
+    color: var(--couleur-texte);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* bouton de filtre sélectionné */
+.btn-filtre.actif {
+    background-color: var(--couleur-principale);
+    color: white;
+    border-color: var(--couleur-principale);
+}
+
+/* la liste des projets utilise une grille (CSS Grid) */
+.liste-projets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.projet {
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 8px;
+    padding: 20px;
+    transition: transform 0.2s; /* petite animation au survol (bonus) */
+}
+
+.projet:hover {
+    transform: translateY(-5px);
+}
+
+/* les tags (étiquettes d'état) */
+.tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    color: white;
+}
+
+.tag-fait {
+    background-color: #4caf50;
+}
+
+.tag-en-cours {
+    background-color: #ff9800;
+}
+
+.tag-envisage {
+    background-color: #9e9e9e;
+}
+
+/*
+   SECTION CONTACT
+*/
+.liens-contact {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.liens-contact li {
+    margin-bottom: 10px;
+}
+
+/*
+   PIED DE PAGE
+*/
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--couleur-carte);
+    border-top: 1px solid var(--couleur-bordure);
+    font-size: 0.9em;
+}
+
+/*
+   RESPONSIVE (OBLIGATOIRE)
+*/
+
+/* TABLETTE : les projets passent sur 1 colonne plus large */
+@media (max-width: 900px) {
+    .liste-projets {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE : on affiche le menu burger et on cache le menu normal */
+@media (max-width: 600px) {
+    .burger {
+        display: block;
+    }
+
+    /* le menu se cache et s'affiche en colonne quand on clique sur le burger */
+    .menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background-color: var(--couleur-carte);
+        width: 100%;
+        padding: 15px;
+        border-bottom: 1px solid var(--couleur-bordure);
+    }
+
+    /* classe ajoutée par le JavaScript quand on clique sur le burger */
+    .menu.ouvert {
+        display: flex;
+    }
+
+    section {
+        padding: 30px 15px;
+    }
+}
